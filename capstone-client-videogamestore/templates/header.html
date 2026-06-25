@@ -1,0 +1,37 @@
+{{#loggedin}}
+<div id="links">
+    <a href="#" onclick="loadHome()">Home</a>
+    <a href="#" onclick="editProfile()">Profile</a>
+    <a href="#" onclick="showCart()">View Cart</a>
+    <a href="#" id="theme-toggle" onclick="toggleTheme();return false;">Light Mode</a>
+</div>
+
+<div id="logo-center">
+    <span id="game-den-logo">🎮 Game Den</span>
+</div>
+
+<div>
+    👤&nbsp;<span style="font-weight: bold">{{username}}</span>&nbsp;|&nbsp;<a href="#" style="color: #ff4444;" onclick="userService.logout();return false;">Logout</a>
+    <div class="cart" onclick="showCart()">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <div id="cart-items">0</div>
+    </div>
+</div>
+{{/loggedin}}
+
+{{#loggedout}}
+
+<div id="links">
+    <a href="#" onclick="loadHome()">Home</a>
+    <a href="#" id="theme-toggle" onclick="toggleTheme();return false;">Light Mode</a>
+</div>
+
+<div id="logo-center">
+    <span id="game-den-logo">🎮 Game Den</span>
+</div>
+
+<div style="display: flex; gap: 10px; align-items: center;">
+    <a href="#" class="btn btn-outline-light btn-sm" onclick="showLoginForm();return false;">Login</a>
+    <a href="#" class="btn btn-outline-success btn-sm" onclick="showRegisterForm();return false;">Register</a>
+</div>
+{{/loggedout}}
